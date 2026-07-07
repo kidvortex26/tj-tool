@@ -1,0 +1,94 @@
+{
+  "primary_price_drivers": [
+    {
+      "factor": "Frame Condition (\"Rust Tax\")",
+      "description": "The single biggest price factor. A TJ with a pristine, rust-free frame commands a massive premium over one with surface rust or patched frame rails.",
+      "price_impact": "$3,000 - $5,000+ premium for rust-free frame"
+    },
+    {
+      "factor": "Engine Type",
+      "description": "The 4.0L inline-six is highly sought after. Four-cylinder models (SE trim, 2.5L) are notoriously underpowered.",
+      "price_impact": "4-cylinder models sell for $2,000 - $4,000 less than comparable 4.0L"
+    },
+    {
+      "factor": "Trim Level (Rubicon Premium)",
+      "description": "Introduced in 2003, the Rubicon trim includes heavy-duty Dana 44 axles (front and rear), a 4:1 transfer case, and factory lockers.",
+      "price_impact": "$3,000 - $6,000 premium over standard Sport or Sahara of the same year"
+    },
+    {
+      "factor": "Transmission (Manual vs. Automatic)",
+      "description": "5-speed (AX-15/NV3550) and 6-speed (NSG370) manuals are generally preferred by enthusiasts. The 2003-2006 42RLE 4-speed auto is disliked for its poor overdrive gearing; clean 3-speed autos (32RH) hold value well.",
+      "price_impact": "Varies by specific transmission; 42RLE-equipped autos less desirable"
+    },
+    {
+      "factor": "Mileage",
+      "description": "The 4.0L engine easily surpasses 200,000 miles, but psychological pricing barriers exist regardless of actual condition.",
+      "price_impact": "Under 100k miles commands premium 'collector' pricing; over 150k sees noticeable price drop"
+    },
+    {
+      "factor": "Modifications (Stock vs. Modified)",
+      "description": "Contrary to seller assumptions, heavily modified TJs (huge lifts, massive tires) often sell for less or take longer to sell than bone-stock examples. Buyers prefer stock because it wasn't abused off-road and they don't inherit someone else's install quality.",
+      "price_impact": "Heavily modified TJs often sell for less than stock, despite seller expectations"
+    }
+  ],
+  "regional_variance": [
+    {
+      "region_type": "Rust Belt (Northeast/Midwest)",
+      "description": "TJs are cheaper, but finding a clean one is nearly impossible. Buyers actively seek out 'Southern Jeeps.'"
+    },
+    {
+      "region_type": "Southern/Western (TX, AZ, CA, Southeast)",
+      "description": "Command a premium simply because frames have not been exposed to road salt. Many Northern buyers pay shipping costs to import a rust-free Southern TJ.",
+      "price_impact": "$2,000 - $4,000 premium over Rust Belt equivalents"
+    }
+  ],
+  "buyer_red_flags": [
+    {
+      "flag": "Diamond Plate Body Armor",
+      "warning": "Often used to cover up extensive tub rust on rocker panels or rear corners. If a cheap TJ has diamond plate bolted to the lower body, assume it's hiding rot."
+    },
+    {
+      "flag": "Fresh, Thick Black Undercoating",
+      "warning": "If the frame looks freshly sprayed with rubberized undercoating or black paint right before the sale, the seller likely hides severe frame rust or recent patch welds."
+    },
+    {
+      "flag": "\"Just Needs a Sensor\" or \"Just Needs a Recharge\"",
+      "warning": "If a seller claims the Check Engine Light is 'just an O2 sensor' or the AC 'just needs freon,' assume the worst (e.g., a cracked 0331 head causing misfires, or a destroyed AC compressor)."
+    },
+    {
+      "flag": "2000-2001 Models with Unexplained Coolant Loss",
+      "warning": "Major red flag for the dreaded 0331 cracked cylinder head."
+    },
+    {
+      "flag": "2005-2006 Models with \"Engine Tick\"",
+      "warning": "Red flag for OPDA failure, which may have already damaged the camshaft."
+    },
+    {
+      "flag": "Salvage/Rebuilt Titles",
+      "warning": "Even minor accidents can total a TJ due to its age. A salvage title drastically reduces resale value and makes the vehicle difficult to insure."
+    }
+  ],
+  "fair_value_ranges": [
+    {
+      "tier": "The Project / Rusted Beater",
+      "price_range": "$3,000 - $6,000",
+      "description": "High mileage, significant frame rust, needs major work."
+    },
+    {
+      "tier": "The Driver (Fair to Good Condition)",
+      "price_range": "$7,000 - $12,000",
+      "description": "120k-180k miles, solid frame with surface rust, faded paint, worn interior."
+    },
+    {
+      "tier": "The Clean Survivor (Very Good Condition)",
+      "price_range": "$13,000 - $18,000",
+      "description": "Under 100k miles, rust-free Southern/Western frame, mostly stock, well-maintained."
+    },
+    {
+      "tier": "The Unicorn / Clean Rubicon",
+      "price_range": "$18,000 - $25,000+",
+      "description": "Low mileage Rubicons, LJ Unlimited models, pristine garage-kept examples."
+    }
+  ],
+  "assumptions": "Fair value ranges assume 4.0L engine, 4WD, and clean title. Prices reflect forum consensus estimates and fluctuate with market conditions."
+}

@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import priceData from "../data/price-factors.json";
+
+const { primary_price_drivers, regional_variance, buyer_red_flags, fair_value_ranges, assumptions } = priceData;
+---
+
+<BaseLayout
+  title="Used TJ Price Factors"
+  description="What actually drives used Jeep Wrangler TJ prices: primary price drivers, regional variance, buyer red flags, and fair value ranges."
+>
+  <section class="bg-metal-900 border-b-4 border-rust-600">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <h1 class="text-3xl sm:text-4xl font-semibold text-sand-50">Used TJ Price Factors</h1>
+      <p class="mt-3 text-sand-200 max-w-2xl">
+        Forum-consensus reference for what drives used TJ pricing, and what to watch out for as a buyer or seller.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+    <div>
+      <h2 class="text-xl font-semibold text-metal-900 border-b-2 border-olive-600 pb-2 mb-5">Primary Price Drivers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {primary_price_drivers.map((d) => (
+          <div class="border border-sand-200 rounded-md bg-white p-5">
+            <h3 class="text-base font-semibold text-metal-900 normal-case tracking-normal">{d.factor}</h3>
+            <p class="mt-2 text-sm text-metal-800 leading-relaxed">{d.description}</p>
+            <p class="mt-3 text-sm font-semibold text-rust-600">{d.price_impact}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-semibold text-metal-900 border-b-2 border-olive-600 pb-2 mb-5">Regional Variance</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {regional_variance.map((r) => (
+          <div class="border border-sand-200 rounded-md bg-white p-5">
+            <h3 class="text-base font-semibold text-metal-900 normal-case tracking-normal">{r.region_type}</h3>
+            <p class="mt-2 text-sm text-metal-800 leading-relaxed">{r.description}</p>
+            {r.price_impact && <p class="mt-3 text-sm font-semibold text-rust-600">{r.price_impact}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-semibold text-metal-900 border-b-2 border-olive-600 pb-2 mb-5">Buyer Red Flags</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {buyer_red_flags.map((f) => (
+          <div class="border-l-4 border-severity-critical bg-white rounded-md p-5">
+            <h3 class="text-base font-semibold text-metal-900 normal-case tracking-normal">&#9888; {f.flag}</h3>
+            <p class="mt-2 text-sm text-metal-800 leading-relaxed">{f.warning}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-semibold text-metal-900 border-b-2 border-olive-600 pb-2 mb-5">Fair Value Ranges</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {fair_value_ranges.map((t) => (
+          <div class="border border-sand-200 rounded-md bg-white p-5 flex flex-col">
+            <h3 class="text-sm font-semibold font-display uppercase tracking-wide text-olive-700">{t.tier}</h3>
+            <p class="mt-2 text-2xl font-display font-semibold text-metal-900">{t.price_range}</p>
+            <p class="mt-2 text-sm text-metal-800 leading-relaxed">{t.description}</p>
+          </div>
+        ))}
+      </div>
+      {assumptions && <p class="mt-4 text-xs text-metal-700 italic max-w-3xl">{assumptions}</p>}
+    </div>
+  </section>
+</BaseLayout>

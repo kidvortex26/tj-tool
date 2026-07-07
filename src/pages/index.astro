@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+import issuesData from "../data/known-issues.json";
+
+const severityOrder: Record<string, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+
+const issues = [...issuesData.issues].sort(
+  (a, b) => (severityOrder[a.severity] ?? 9) - (severityOrder[b.severity] ?? 9)
+);
+
+const severityStyles: Record<string, string> = {
+  Critical: "bg-severity-critical text-sand-50",
+  High: "bg-severity-high text-sand-50",
+  Medium: "bg-severity-medium text-metal-900",
+  Low: "bg-severity-low text-sand-50",
+};
+
+const years = Array.from({ length: 2006 - 1997 + 1 }, (_, i) => 1997 + i);
+---
+
+<BaseLayout
+  title="Known Issues Lookup"
+  description="Look up known Jeep Wrangler TJ issues by year and mileage — sourced from owner forum research."
+>
+  <section class="bg-metal-900 border-b-4 border-rust-600">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <h1 class="text-3xl sm:text-4xl font-semibold text-sand-50">Known Issues Lookup</h1>
+      <p class="mt-3 text-sand-200 max-w-2xl">
+        {site.tagline}. Select your year and enter current mileage to see which known issues are relevant to your
+        Jeep.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+    <form class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-4 items-end bg-sand-100 border border-sand-200 rounded-md p-5" id="filter-form">
+      <div>
+        <label for="year-select" class="block text-sm font-medium font-display uppercase tracking-wide text-metal-800 mb-1">
+          Model Year
+        </label>
+        <select
+          id="year-select"
+          class="w-full rounded-sm border border-sand-200 bg-white px-3 py-2 text-metal-900 focus:outline-none focus:ring-2 focus:ring-rust-500"
+        >
+          <option value="">All years</option>
+          {years.map((y) => (
+            <option value={y}>{y}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="mileage-input" class="block text-sm font-medium font-display uppercase tracking-wide text-metal-800 mb-1">
+          Current Mileage
+        </label>
+        <input
+          id="mileage-input"
+          type="number"
+          min="0"
+          step="1000"
+          placeholder="e.g. 120000"
+          class="w-full rounded-sm border border-sand-200 bg-white px-3 py-2 text-metal-900 focus:outline-none focus:ring-2 focus:ring-rust-500"
+        />
+      </div>
+
+      <button
+        type="button"
+        id="clear-filters"
+        class="h-fit px-4 py-2 rounded-sm border border-metal-700 text-metal-800 font-medium hover:bg-sand-200 transition-colors"
+      >
+        Clear
+      </button>
+    </form>
+
+    <p id="results-count" class="mt-6 text-sm text-metal-700 font-medium"></p>
+
+    <div id="results-list" class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {issues.map((issue) => (
+        <article
+          class="issue-card border border-sand-200 rounded-md bg-white p-5 flex flex-col gap-3"
+          data-year-min={issue.affected_years[0]}
+          data-year-max={issue.affected_years[1]}
+          data-mileage-min={issue.mileage_min ?? ""}
+          data-mileage-max={issue.mileage_max ?? ""}
+        >
+          <div class="flex items-start justify-between gap-3">
+            <h2 class="text-base font-semibold text-metal-900 normal-case tracking-normal">{issue.issue_name}</h2>
+            <span class={`shrink-0 px-2 py-1 rounded-sm text-xs font-semibold font-display uppercase tracking-wide ${severityStyles[issue.severity] ?? "bg-metal-700 text-sand-50"}`}>
+              {issue.severity}
+            </span>
+          </div>
+
+          <p class="text-sm text-metal-800 leading-relaxed">{issue.description}</p>
+
+          <div class="text-sm">
+            <span class="font-semibold text-metal-900">Symptoms: </span>
+            <span class="text-metal-800">{issue.symptoms}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-metal-700">
+            <span>
+              <span class="font-semibold">Years:</span> {issue.affected_years[0]}–{issue.affected_years[1]}
+            </span>
+            <span>
+              <span class="font-semibold">Engine:</span> {issue.engine}
+            </span>
+            <span>
+              <span class="font-semibold">Frequency:</span> {issue.frequency}
+            </span>
+            {issue.mileage_min && (
+              <span>
+                <span class="font-semibold">Typically from:</span> {issue.mileage_min.toLocaleString()} mi
+              </span>
+            )}
+          </div>
+
+          {issue.notes && <p class="text-xs text-metal-700 italic leading-relaxed">{issue.notes}</p>}
+
+          <a
+            href={issue.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-rust-600 hover:text-rust-700"
+          >
+            Learn more on {issue.source_name} &rarr;
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p id="no-results" class="hidden mt-8 text-center text-metal-700">
+      No known issues match that year/mileage combination.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  const yearSelect = document.getElementById("year-select") as HTMLSelectElement;
+  const mileageInput = document.getElementById("mileage-input") as HTMLInputElement;
+  const clearBtn = document.getElementById("clear-filters") as HTMLButtonElement;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".issue-card"));
+  const resultsCount = document.getElementById("results-count") as HTMLElement;
+  const noResults = document.getElementById("no-results") as HTMLElement;
+
+  function applyFilters() {
+    const year = yearSelect.value ? Number(yearSelect.value) : null;
+    const mileage = mileageInput.value ? Number(mileageInput.value) : null;
+    let visibleCount = 0;
+
+    for (const card of cards) {
+      const yearMin = Number(card.dataset.yearMin);
+      const yearMax = Number(card.dataset.yearMax);
+      const mileageMin = card.dataset.mileageMin ? Number(card.dataset.mileageMin) : null;
+      const mileageMax = card.dataset.mileageMax ? Number(card.dataset.mileageMax) : null;
+
+      const yearMatch = year === null || (year >= yearMin && year <= yearMax);
+      const mileageMatch =
+        mileage === null ||
+        ((mileageMin === null || mileage >= mileageMin) && (mileageMax === null || mileage <= mileageMax));
+
+      const visible = yearMatch && mileageMatch;
+      card.classList.toggle("hidden", !visible);
+      if (visible) visibleCount++;
+    }
+
+    resultsCount.textContent = `Showing ${visibleCount} of ${cards.length} known issues`;
+    noResults.classList.toggle("hidden", visibleCount !== 0);
+  }
+
+  yearSelect.addEventListener("change", applyFilters);
+  mileageInput.addEventListener("input", applyFilters);
+  clearBtn.addEventListener("click", () => {
+    yearSelect.value = "";
+    mileageInput.value = "";
+    applyFilters();
+  });
+
+  applyFilters();
+</script>

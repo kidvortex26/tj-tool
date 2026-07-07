@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TJ Owner's Reference — Design Tokens
+   Rugged/utilitarian palette: rust-orange, olive-green, gunmetal.
+   Distinct from Arbuckle Sheds (barn red/wood) and Leads Tracker (deep green).
+   ============================================================ */
+@theme {
+  /* Backgrounds */
+  --color-sand-50: #f7f4ee;
+  --color-sand-100: #efe9dc;
+  --color-sand-200: #e0d6bf;
+
+  /* Gunmetal / dark neutrals */
+  --color-metal-700: #3a3a35;
+  --color-metal-800: #262622;
+  --color-metal-900: #17170f;
+
+  /* Rust-orange accent */
+  --color-rust-400: #d97a3f;
+  --color-rust-500: #c5652b;
+  --color-rust-600: #a8501f;
+  --color-rust-700: #833d17;
+
+  /* Olive-green secondary accent */
+  --color-olive-500: #6b7047;
+  --color-olive-600: #565a39;
+  --color-olive-700: #40432b;
+
+  /* Severity colors */
+  --color-severity-critical: #a3282f;
+  --color-severity-high: #c5652b;
+  --color-severity-medium: #b8912b;
+  --color-severity-low: #566b47;
+
+  /* Type */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Oswald", "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-metal-900);
+  background: var(--color-sand-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-metal-900);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle diamond-plate texture utility — inline SVG, no extra request */
+.bg-plate-texture {
+  background-color: var(--color-metal-800);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path d='M0 0L20 20L0 40' stroke='%23ffffff' stroke-opacity='0.04' fill='none'/><path d='M40 0L20 20L40 40' stroke='%23ffffff' stroke-opacity='0.04' fill='none'/></svg>");
+}
